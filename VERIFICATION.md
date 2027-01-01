@@ -1,0 +1,5 @@
+# Verification against the original programs
+
+Checked on 2026-12-29 (rcd, FRODOCK and IMOD also on 2026-12-28). "Original" means the program built from the git main branch of this repository (or its shipped binary where the source cannot be built alone). The owner considers the refactor correct.
+
+Original = git main 81a528a built with compile_adpem.sh (library dir libBessel renamed libbessel, g++ wrapper dropping -static, -lnlopt_gcc mapped to conda nlopt, fortify off). tests/golden/check.sh -b for each: HEAD passes its own reference (522 files); the original gives 471 hashes and 78 differences. Causes: the original crashes (exit 139) in -m (multi-structure runs), -R (RMSD to reference) and -T nofile, fixed in commit 62bdec4; adpem_opt used uninitialised d.dim_vol (printed 255 or -1 instead of 33759, and it is the bound of the average and sigma loops), d.average1 and d.average2 (accumulators never zeroed), so the final CC differs by 0.001 (0.783 vs 0.782). The owner considers the refactor correct.

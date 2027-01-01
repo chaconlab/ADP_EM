@@ -1,0 +1,44 @@
+# Golden output check for ADP_EM
+
+```bash
+tests/golden/check.sh -b <dir with adpem_gcc, adpem_opt_gcc and pdb2vol_gcc>
+```
+
+The programs must find `libnlopt` and `libfftw3f` (`LD_LIBRARY_PATH` if they are not installed
+system-wide). The run takes a few seconds and works in a temporary directory; `-o DIR` keeps it.
+
+There is one reference per compiler, because the last digits differ. Both were recorded on
+2026-12-23 with the sources as they came from the sbg tree, before any code moved to chaconlib, and
+the flags of `CMakeLists.txt`. `check.sh` picks one by the name of the programs:
+
+- `reference/hashes.txt` (`adpem_gcc`): g++ 13.
+- `reference/hashes_intel.txt` (`adpem`): icpx 2026.2.1, MKL 2026.2.2. Those sources needed two
+  changes: explicit casts from `void *`, which icpx requires, and no call to destroy an FFTW plan that
+  was never created, which crashes with MKL (`-s 0`, `-s 3`). The result is the same with one or
+  several MKL threads. MKL and the Intel math library choose their code by processor, so another
+  machine may need its own reference.
+
+Both were extended later that day, when the crashes of `-m` and `-R` were fixed: the cases that crashed
+were added and the statistics of `adpem_opt`, then masked, are now compared. The other 360 hashes did
+not change.
+
+On 2026-12-30 the hashes of 17 `.mrc` files were renewed in both: a map whose origin is off the grid now
+has its three start indices at zero in the header (bytes 20 to 27). The rest of those files is the same.
+
+Lineage of `reference/hashes_intel.txt`: it was regenerated at df6cc98 because three cases changed with
+deliberate bug fixes: `filter2` (`-f 2` is now rejected, 49086ea), and `opt_fix_cc` and `opt_fix_lap`
+(the last atom of each `--fixed` structure is now projected, dea5243). Evidence that nothing else
+moved: the Intel build at e7f1d8f matched the previous reference in 522 of 522 files, and the head
+built against the old chaconlib 79eb2c7 gives the same three differences, so chaconlib is not involved.
+
+Input: the 1MLC receptor (`rec.pdb`) and ligand (`lig.pdb`) of FRODOCK's test set and both together
+(`full.pdb`). `pdb2vol` simulates the maps from them. Covered: the five translational searches of
+`adpem` with and without the Laplacian filter, bandwidth, `--off`, `--fast`, `-b`, `--noBFW`,
+`--cutoff2`, `-C`, `--no_save`, thresholds and list sizes, `-f 2`, map-in-map fitting, resampled maps
+several structures (`-m`) in every search mode, with and without refinement and in both orders, the
+RMSD to a reference (`-R`), and `adpem_opt` with one and two structures,
+fixed structures and both filters.
+
+- `faketime.c` pins `time()`: `-s 0` and `-s 3` seed their random rotations with it.
+- Elapsed times and the progress bar are removed from the output.
+- `-T` is covered only by its missing-file error: no original file is available (ISSUES.md).
