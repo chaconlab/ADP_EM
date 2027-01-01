@@ -25,11 +25,12 @@ not change.
 On 2026-12-30 the hashes of 17 `.mrc` files were renewed in both: a map whose origin is off the grid now
 has its three start indices at zero in the header (bytes 20 to 27). The rest of those files is the same.
 
-Lineage of `reference/hashes_intel.txt`: it was regenerated at df6cc98 because three cases changed with
-deliberate bug fixes: `filter2` (`-f 2` is now rejected, 49086ea), and `opt_fix_cc` and `opt_fix_lap`
-(the last atom of each `--fixed` structure is now projected, dea5243). Evidence that nothing else
-moved: the Intel build at e7f1d8f matched the previous reference in 522 of 522 files, and the head
-built against the old chaconlib 79eb2c7 gives the same three differences, so chaconlib is not involved.
+Lineage of `reference/hashes_intel.txt`: it was regenerated on 2026-12-30 because three cases changed
+with deliberate bug fixes of that day: `filter2` (`-f 2` is now rejected), and `opt_fix_cc` and
+`opt_fix_lap` (the last atom of each `--fixed` structure is now projected). Evidence that nothing else
+moved: the Intel build just before those fixes matched the previous reference in 522 of 522 files, and
+the head built against the older chaconlib (its review fixes of 2026-12-30) gives the same three
+differences, so chaconlib is not involved.
 
 Input: the 1MLC receptor (`rec.pdb`) and ligand (`lig.pdb`) of FRODOCK's test set and both together
 (`full.pdb`). `pdb2vol` simulates the maps from them. Covered: the five translational searches of

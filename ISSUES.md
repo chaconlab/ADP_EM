@@ -10,7 +10,7 @@ value the optimiser minimises); without the filter it prints it with the right s
 
 ## opt-fixed-last-atom: the last atom of each fixed structure is left out
 
-Fixed on 2026-12-30 by `dea5243`: the loop that projects the `--fixed` structures stopped at
+Fixed on 2026-12-30: the loop that projects the `--fixed` structures stopped at
 `pdbAN-1` and now runs to `pdbAN` (`src/adpem_opt/main.cpp`). It is kept here because it was a
 defect of the original sources, and because it changed the reference of the cases that use
 `--fixed`.
