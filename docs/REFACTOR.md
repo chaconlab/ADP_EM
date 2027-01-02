@@ -22,7 +22,7 @@ regenerated reference. On 2026-12-31 the public `main` was force-pushed to this 
 | Original state | the "Version 0.0" commit (2026-12-23, the self-contained sbg tree, the tip of `main` until 2026-12-31); the repository itself starts on 2024-06-19 and held documentation only until then |
 | Build before | Eclipse CDT generated makefiles per module and configuration (`src/<module>/Release_gcc`, `Release_intel`), run by `compile_adpem.mon` over `libtools libpdb libvolume libfrm libBessel adpem pdb pdb2vol rmsd adpem_opt` |
 | Version now | `main` (force-pushed onto the `cleanup/phase6` line on 2026-12-31). On 2027-01-01 the history was squashed into a single commit, so the commits this record describes are no longer in git; they are identified below by date and content. |
-| chaconlib pin | `6ab147a` (`ADP_CHACONLIB_TAG`, full `6ab147a7ac5ec0e094f56f67d1713d628927c6dd`) |
+| chaconlib pin | `d5fb9f9` (`ADP_CHACONLIB_TAG`, full `d5fb9f939ea4980ff6b8342b172fbb4d94b80144`) |
 
 The two lineages were separate. The `cleanup` branch started from the documentation-only tree and
 took just the program sources in on 2026-12-22, from `sbg` commit `c0441c1`; `main` received the
@@ -38,7 +38,7 @@ group now lives.
 | What | Where it went | Why |
 |---|---|---|
 | `src/libtools` (20 files), `src/libpdb` (66), `src/libvolume` (53), `src/libfrm` (28), `src/libbessel` (14) | chaconlib `src/`, fetched by CMake | one copy for every chaconlab program; these were duplicates of what FRODOCK, IMOD, IMODFIT, korpm and rcd each carried, so one fix had to be applied several times |
-| `src/cmdl` (19 files) and `src/tclap` (25) | gone; the command line moved to chaconlib's `chacon::cli`, on upstream TCLAP 1.2.5 downloaded with a pinned hash (2026-12-29) | one parser for the family, neither of the two copies maintained |
+| `src/cmdl` (19 files) and `src/tclap` (25) | gone; the command line moved to chaconlib's `chacon::cli`, on upstream TCLAP (1.2.5 from 2026-12-29, 1.6.0 from 2027-01-02) vendored in chaconlib | one parser for the family, neither of the two copies maintained |
 | `src/pdb`, `src/pdb2vol`, `src/rmsd` | chaconlib `apps/`, still built here (since the move to CMake, 2026-12-23) | the same utilities IMODFIT and FRODOCK build; `voltool` was added to that set on 2026-12-28, GCC only, as in IMODFIT |
 | the code that used to be compiled inside each program | chaconlib `src/libadp`, built here twice, once with the flags of `adpem` and once with those of `adpem_opt` | shared between the two programs |
 | `compile_adpem.mon`, every `.cproject`, `.project`, `.settings` and `Release_*/makefile`, and the `includes/` symlinks to the library headers | gone, replaced by `CMakeLists.txt` | one build description per repository |

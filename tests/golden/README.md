@@ -43,3 +43,8 @@ fixed structures and both filters.
 - `faketime.c` pins `time()`: `-s 0` and `-s 3` seed their random rotations with it.
 - Elapsed times and the progress bar are removed from the output.
 - `-T` is covered only by its missing-file error: no original file is available (ISSUES.md).
+- 2027-01-02: `opt_help/out.txt` re-recorded in `hashes.txt` (GCC) only. `adpem_opt` moved from
+  plain TCLAP to `chacon::CmdLine` (TCLAP 1.6): its `--help` now names the program `adpem_opt`
+  instead of the path it was run from, lists the required arguments first and has `-v`. The other
+  521 outputs are unchanged. `hashes_intel.txt` still holds the old help text: re-record that row
+  on the next Intel run.

@@ -16,7 +16,7 @@
 #include <libadp/include/adp_refine.h>
 
 
-#include <tclap/CmdLine.h>
+#include <cli/CmdLine.h> // chacon::CmdLine, on top of TCLAP
 #include <string>
 #include <vector>
 #include <limits.h>  // PATH_MAX: size of the name buffers
@@ -324,7 +324,7 @@ double CCOPT(unsigned n, const double *x, double */*grad*/, void *data) {
 
 void parseOptions(int argc, char** argv)
 {
-    CmdLine cmd("Off-lattice rigid-body 6D fitting refinement tool", ' ', "0.9");
+    chacon::CmdLine cmd("adpem_opt", "Off-lattice rigid-body 6D fitting refinement tool", "0.9");
 	//LECTURA DE PARAMETROS
 
 
