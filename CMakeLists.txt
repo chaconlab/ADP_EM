@@ -37,6 +37,15 @@ endif()
 
 project(ADP_EM VERSION 2.1 LANGUAGES CXX)
 
+# ADP_EM_WERROR=ON turns every compiler warning into an error, chaconlib included (it is
+# fetched below, so it gets the flag too). The sources build without a warning under
+# gcc 13 with the flags of this file; off by default so a newer compiler that adds a
+# warning does not break the build. Verification builds should turn it on.
+option(ADP_EM_WERROR "Treat compiler warnings as errors" OFF)
+if(ADP_EM_WERROR)
+  add_compile_options(-Werror)
+endif()
+
 if(ADP_INTEL AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Intel")
   message(FATAL_ERROR "ADP_INTEL=ON but the C++ compiler is '${CMAKE_CXX_COMPILER}' "
                       "(id '${CMAKE_CXX_COMPILER_ID}'), not Intel.")
@@ -64,7 +73,7 @@ set(SRC ${CMAKE_SOURCE_DIR}/src)
 
 #   local checkout instead of the download:
 #   cmake -B build -DFETCHCONTENT_SOURCE_DIR_CHACONLIB=/path/to/chaconlib
-set(ADP_CHACONLIB_TAG "539136d488f83b783d9142ee6c26ee6bcec636a8" CACHE STRING "chaconlib commit or tag to build against")
+set(ADP_CHACONLIB_TAG "ef65f4cb42d8996ff93ac88614259bb863d631a6" CACHE STRING "chaconlib commit or tag to build against")
 include(FetchContent)
 FetchContent_Declare(chaconlib
   GIT_REPOSITORY https://github.com/chaconlab/chaconlib.git
@@ -139,11 +148,11 @@ endfunction()
 # ---------------------------------------------------------------------------
 set(_I3 -O3 -inline-level=2)
 if(ADP_INTEL)
-  set(_adpem_opts     -qmkl=parallel -no-multibyte-chars -fpermissive)
-  set(_adpem_opt_opts -g ${_I3} -qmkl=parallel -no-multibyte-chars -fargument-noalias -fpermissive -std=c++11)
+  set(_adpem_opts     -qmkl=parallel -no-multibyte-chars)
+  set(_adpem_opt_opts -g ${_I3} -qmkl=parallel -no-multibyte-chars -fargument-noalias -std=c++11)
 else()
-  set(_adpem_opts     -O3 -g -Wall -fpermissive -fPIC)
-  set(_adpem_opt_opts -O2 -g -Wall -fmessage-length=0 -fpermissive)
+  set(_adpem_opts     -O3 -g -Wall -Wextra -fPIC)
+  set(_adpem_opt_opts -O2 -g -Wall -Wextra -fmessage-length=0)
 endif()
 if(ADP_INTEL)
   adp_add_library(tools  libtools  OUTPUT tools  OPTIONS ${_I3})
@@ -155,16 +164,15 @@ if(ADP_INTEL)
   adp_add_library(adp_opt libadp   OUTPUT adp_opt DEFINES VOLUME_INCLUDED OPTIONS ${_adpem_opt_opts})
 else()
   adp_add_library(tools  libtools  OUTPUT tools_gcc
-    OPTIONS -O2 -Wall -fmessage-length=0 -fno-omit-frame-pointer)
+    OPTIONS -O2 -Wall -Wextra -fmessage-length=0 -fno-omit-frame-pointer)
   adp_add_library(pdb    libpdb    OUTPUT pdb_gcc DEFINES VOLUME_INCLUDED
-    OPTIONS -O2 -g -Wall -fmessage-length=0)
+    OPTIONS -O2 -g -Wall -Wextra -fmessage-length=0)
   adp_add_library(pdb2   libpdb    OUTPUT pdb2_gcc
-    OPTIONS -O2 -g -Wall -fmessage-length=0 -fpermissive
-            -Wno-maybe-uninitialized -Wno-unused-but-set-variable)
+    OPTIONS -O2 -g -Wall -Wextra -fmessage-length=0)
   adp_add_library(volume libvolume OUTPUT volume_gcc
-    OPTIONS -O3 -g -Wall -fmessage-length=0 -fpermissive -fPIC)
+    OPTIONS -O3 -g -Wall -Wextra -fmessage-length=0 -fPIC)
   adp_add_library(frm    libfrm    OUTPUT frm_gcc DEFINES VOLUME_INCLUDED PDB_INCLUDED
-    OPTIONS -O2 -g -Wall -fpermissive -fno-omit-frame-pointer)
+    OPTIONS -O2 -g -Wall -Wextra -fno-omit-frame-pointer)
   adp_add_library(adp     libadp   OUTPUT adp_gcc     DEFINES VOLUME_INCLUDED OPTIONS ${_adpem_opts})
   adp_add_library(adp_opt libadp   OUTPUT adp_opt_gcc DEFINES VOLUME_INCLUDED OPTIONS ${_adpem_opt_opts})
 endif()
@@ -215,16 +223,16 @@ if(ADP_INTEL)
 else()
   adp_add_tool(pdb2vol OUTPUT pdb2vol_gcc SOURCE ${CHACONLIB_APPS}/pdb2vol/pdb2vol.cpp
     DEFINES VOLUME_INCLUDED
-    OPTIONS -O3 -g -Wall -fmessage-length=0
+    OPTIONS -O3 -g -Wall -Wextra -fmessage-length=0
     LIBS volume ${ADP_FFTW3F_LIB} pdb tools)
   adp_add_tool(voltool OUTPUT voltool_gcc SOURCE ${CHACONLIB_APPS}/voltool/voltool.cpp
     DEFINES VOLUME_INCLUDED
-    OPTIONS -O3 -g -Wall -fmessage-length=0
+    OPTIONS -O3 -g -Wall -Wextra -fmessage-length=0
     LIBS volume ${ADP_FFTW3F_LIB} pdb tools)
   adp_add_tool(rmsd OUTPUT rmsd_gcc SOURCE ${CHACONLIB_APPS}/rmsd/rmsd.cpp
-    OPTIONS -O3 -g -Wall -fmessage-length=0 -fpermissive LIBS pdb2 tools)
+    OPTIONS -O3 -g -Wall -Wextra -fmessage-length=0 LIBS pdb2 tools)
   adp_add_tool(pdbtool OUTPUT pdbtool_gcc SOURCE ${CHACONLIB_APPS}/pdb/pdb.cpp
-    OPTIONS -O2 -g -Wall -fmessage-length=0 LIBS pdb2 tools)
+    OPTIONS -O2 -g -Wall -Wextra -fmessage-length=0 LIBS pdb2 tools)
 endif()
 
 enable_testing()

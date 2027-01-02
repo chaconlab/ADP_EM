@@ -60,7 +60,7 @@ typedef adp_multifit fdata;
 
 
 
-double CCOPT(unsigned n, const double *x, double *grad, void *data) {
+double CCOPT(unsigned n, const double *x, double */*grad*/, void *data) {
 
 	fdata *d = (fdata *) data;
 	double currx,curry,currz,newPosx,newPosy,newPosz,ux,uy,uz, sx,sy,sz;
@@ -69,7 +69,7 @@ double CCOPT(unsigned n, const double *x, double *grad, void *data) {
 	double corrTotal=0;
 
 
-	int i,j;
+	int i = 0,j; // i was read unset: CCOPT() is unused and cannot work (opt-ccopt in ISSUES.md)
 
 	int num_pdb;
 
@@ -81,7 +81,6 @@ double CCOPT(unsigned n, const double *x, double *grad, void *data) {
 	uz=d->vol->units().z();
 
 
-	int index=0;
 	float BFS[N_AMINO][14];
 	pdbIter *iter_frag; // Iter to screen all fragments
 	pdbIter *iter_res; // Iter to screen all segments
@@ -95,7 +94,6 @@ double CCOPT(unsigned n, const double *x, double *grad, void *data) {
 	float BFS_L, BFS_VL, BFS_M, BFS_H;
 
 	iter_frag = new pdbIter(d->pdb[i] );
-	index=(int) iter_frag->num_atom();
 
 	for (int k = 0; k < 30; k++ )
 		for (int l = 0; l < 14; l++ )
@@ -424,7 +422,7 @@ static void readFixedPdbs(fdata &d)
 	float currx,curry,currz;
 	int i;
 
-	for(i=0;i<fixedfileNamesPDB.size() ;i++) {
+	for(i=0;i<(int)fixedfileNamesPDB.size() ;i++) {
 		fprintf(stdout, "adpem_opt> %s", fixedfileNamesPDB[i].c_str() );
 		copyName(file_pdb, sizeof(file_pdb), fixedfileNamesPDB[i], "--fixed");
 		pdbA=new Macromolecule();
@@ -723,7 +721,6 @@ static void emMapStatistics(fdata &d)
 			counts+=1.0;
 		}
 	} while(iter.next());
-	iter.~vlVolIter();
 	d.average1/=counts;
 	d.sqrt_sigma1= sqrt(sum/counts-d.average1*d.average1);
 	d.sqrtTotal1=sqrt(sum);
@@ -758,7 +755,7 @@ int main( int argc, char * argv[] )
 	// pending + laplacian....
 
 	//Reading PDBs
-	fprintf( stdout,"adpem_opt> Reading %d (+%d fixed) PDB files: \nadpem_opt>\n",num_pdb, fixedfileNamesPDB.size()  );
+	fprintf( stdout,"adpem_opt> Reading %d (+%d fixed) PDB files: \nadpem_opt>\n",num_pdb, (int)fixedfileNamesPDB.size()  );
 
 	d.fixed=new vlVolume(d.vol);
 	d.fixed->setPosition(d.pos);
@@ -837,7 +834,7 @@ int main( int argc, char * argv[] )
 	func.set_xtol_abs(accuracy);
 
 	// Performing the optimization
-	nlopt::result result = func.optimize(x2, f0);
+	func.optimize(x2, f0);
 
 	// RESULTS
 

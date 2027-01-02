@@ -17,8 +17,9 @@ defect of the original sources, and because it changed the reference of the case
 
 ## opt-ccopt: `CCOPT()` in `adpem_opt` is not used and cannot work
 
-An experiment to fit the form factors, called only from commented-out lines. It reads `d->pdb[i]`
-with `i` uninitialised.
+An experiment to fit the form factors, called only from commented-out lines. It read `d->pdb[i]`
+with `i` uninitialised; `i` starts at 0 now (2027-01-02, to build without warnings), so it would
+use the first structure only. It still is not used.
 
 ## Fixed in the refactor of `main()` (2026-12-23)
 

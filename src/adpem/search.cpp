@@ -10,6 +10,7 @@
 
 #include <libtools/include/Mersenne.h>
 #include <libtools/include/indicator.h>
+#include <libtools/include/checked_io.h>
 
 #include "fitting.h"
 
@@ -64,7 +65,7 @@ void Fitting::init_harmonics()
 		buf_lambda = ( float * ) malloc( sizeof( float ) * num_lambda );
 		buf_theta =  ( float * ) malloc( sizeof( float ) * num_theta );
 
-		fread( infoFile, sizeof( long ), 2, ftrig );
+		chacon::read_exact( infoFile, sizeof( long ), 2, ftrig, "trigInfo" );
 		if ( infoFile[0] < num_theta || infoFile[1] < num_lambda )
 		{
 			fprintf( stdout, "ERROR: File trigInfo have not enough coefficients\n" );
@@ -87,7 +88,11 @@ void Fitting::init_harmonics()
 	if ( dddFile )
 	{
 		vld = new vlDCoef();
-		vld->readf( file_ddd );
+		if( !vld->readf( file_ddd ) )
+		{
+			fprintf( stderr, "ERROR: unable to read the ddd file %s\n", file_ddd );
+			exit( 1 );
+		}
 		fprintf( stdout, "adpem>\nadpem>  Geting ddd data from %s\nadpem>\n", file_ddd );
 	}
 	else
