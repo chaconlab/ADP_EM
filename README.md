@@ -66,7 +66,7 @@ that environment's `lib` at run time.
 | `ADP_INTEL` | `OFF` | Build with Intel oneAPI `icpx` and MKL. The executables lose the `_gcc` suffix, `voltool` is not built, and FFTW3 is taken from MKL instead of being linked. |
 | `ADP_USE_ENV_FLAGS` | `OFF` | Keep `CXXFLAGS`/`CFLAGS`/`CPPFLAGS`/`LDFLAGS` from the environment. By default they are cleared before `project()`, so an active conda environment cannot change the build flags and the numbers with them. |
 | `ADP_BIN_DIR` | `bin/` of the repository | Directory receiving the executables. The default is tracked and holds the binaries this repository ships; point it elsewhere to leave them untouched. |
-| `ADP_CHACONLIB_TAG` | `d5fb9f9` | chaconlib commit to build against. |
+| `ADP_CHACONLIB_TAG` | `92bef49` | chaconlib commit to build against. |
 
 `CMAKE_BUILD_TYPE` defaults to `Release` and can be left alone: the optimisation flags of every target
 are stated explicitly in `CMakeLists.txt`, and `CMAKE_CXX_FLAGS_<CONFIG>` are emptied so CMake adds no

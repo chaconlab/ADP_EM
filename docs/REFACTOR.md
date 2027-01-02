@@ -22,7 +22,7 @@ regenerated reference. On 2026-12-31 the public `main` was force-pushed to this 
 | Original state | the "Version 0.0" commit (2026-12-23, the self-contained sbg tree, the tip of `main` until 2026-12-31); the repository itself starts on 2024-06-19 and held documentation only until then |
 | Build before | Eclipse CDT generated makefiles per module and configuration (`src/<module>/Release_gcc`, `Release_intel`), run by `compile_adpem.mon` over `libtools libpdb libvolume libfrm libBessel adpem pdb pdb2vol rmsd adpem_opt` |
 | Version now | `main` (force-pushed onto the `cleanup/phase6` line on 2026-12-31). On 2027-01-01 the history was squashed into a single commit, so the commits this record describes are no longer in git; they are identified below by date and content. |
-| chaconlib pin | `d5fb9f9` (`ADP_CHACONLIB_TAG`, full `d5fb9f939ea4980ff6b8342b172fbb4d94b80144`) |
+| chaconlib pin | `92bef49` (`ADP_CHACONLIB_TAG`, full `92bef4910e1011fd5d301b812b451e499bd59781`) |
 
 The two lineages were separate. The `cleanup` branch started from the documentation-only tree and
 took just the program sources in on 2026-12-22, from `sbg` commit `c0441c1`; `main` received the

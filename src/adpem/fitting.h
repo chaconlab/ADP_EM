@@ -26,6 +26,7 @@ class Fitting
 {
 public:
 	Fitting();
+	~Fitting();                    // releases the maps, structures and solution tables
 	void run();
 
 private:
@@ -59,6 +60,7 @@ private:
 	void refine_setup_map();
 	void restore_low();            // undoes refine_setup_map() for the next structure
 	void refine_setup_structure();
+	void refine_release();         // frees what the two setups above allocated
 	void remove_duplicates();
 
 	// adpem.cpp

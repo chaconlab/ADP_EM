@@ -432,7 +432,7 @@ static void readFixedPdbs(fdata &d)
 		pdbAN=pdbA->get_num_atoms();
 		fprintf(stdout, " %d Atoms ",pdbAN);
 		pdbA->geoBox();
-		pdbAD=new Dimensions(pdbA->getDimension());
+		pdbAD=Dimensions(pdbA->getDimension()); // a copy (a "new" here was never freed)
 		// center PDB coordinates
 		pdbA->centerBox();
 		pdbA->coordMatrix(&pdbAcoorde);
@@ -451,6 +451,8 @@ static void readFixedPdbs(fdata &d)
 			currz=(pdbAcoorde[j*3+2] + pdbAD.geometricCenter[2]- d.pos.z())/d.vol->units().z();
 			d.dump->interpolateVoxel(vlPoint3f(currx,curry,currz), pdbANe[j]);
 		}
+		free(pdbAcoorde);
+		free(pdbANe);
 		delete pdbA;
 
 	}
@@ -865,14 +867,21 @@ int main( int argc, char * argv[] )
 	delete d.vol;
 	delete d.vol2;
 	delete d.dump;
+	delete d.fixed;
 
 	for(i=0;i<num_pdb;i++)
 	{
 		delete d.pdb[i];
 		delete d.oldPosition[i];
-
+		free(d.coorde[i]);
+		free(d.Ne[i]);
 	}
 	free(d.pdb);
 	free(d.oldPosition);
+	free(d.coorde);
+	free(d.Ne);
+	free(d.num_atoms);
 	free (d.kernel);
+	free(x);
+	return 0;
 }

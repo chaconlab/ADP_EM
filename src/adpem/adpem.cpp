@@ -66,7 +66,12 @@ void Fitting::run()
 			delete mask;
 		store_solutions();
 		if (is_multiPDB) // a single structure is still needed to save the solutions
+		{
+			delete_selection(molbb); // shares the atoms of mol
+			molbb = NULL;
 			delete mol;
+			mol = NULL;
+		}
 	}
 
 	if (is_multiPDB)

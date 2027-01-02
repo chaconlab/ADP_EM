@@ -179,6 +179,25 @@ void Fitting::refine()
 	fprintf(stdout, "%s>\n",prog);
 
 	sort_solutions( corr_max2, npeaks2 );
+	refine_release();
+}
+
+
+void Fitting::refine_release()
+{
+	delete d.vol;
+	delete d.vol2;
+	delete d.dump;
+	free(d.kernel);
+	delete d.pdb;
+	free(d.oldPosition);
+	free(d.coorde);
+	free(d.Ne);
+	d.vol = d.vol2 = d.dump = NULL;
+	d.kernel = NULL;
+	d.pdb = NULL;
+	d.oldPosition = NULL;
+	d.coorde = d.Ne = NULL;
 }
 
 

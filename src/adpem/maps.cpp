@@ -20,6 +20,41 @@ Fitting::Fitting()
 }
 
 
+Fitting::~Fitting()
+{
+	restore_low(); // a multi-structure --fast refinement leaves the resampled maps aside
+	delete vol_lo;
+	delete vol_lo_backup;
+	delete vol_lo_backup_nofast;
+	if (grid != NULL)
+		destroyGrid(grid);
+	delete_selection(molbb); // shares the atoms of mol
+	delete mol;
+	delete vol_hi;
+	delete vol_hi_backup;
+	free(kernel2);
+	free(buf_lambda);
+	free(buf_theta);
+	if (sph_lo != sph_hi) // search() makes sph_lo an alias of sph_hi
+		delete sph_lo;
+	delete sph_hi;
+	for ( int i = 0; i < 7; i++ )
+		free(corr[i]);
+	for ( int i = 0; i < 10; i++ )
+		free(corr_max2[i]);
+	if (is_multiPDB)
+	{
+		for ( int i = 0; i < 10; i++ )
+			free(corr_max_total[i]);
+		for ( int i = 0; i < npeaks_total_global; i++ )
+			free(corr_names[i]);
+		free(corr_names);
+		free(centers);
+	}
+	delete mol_ref;
+}
+
+
 int Fitting::radius(vlVolume *vol)
 {
 	return ( int )ceil( sqrt( ( double )( vol->dim().x() * vol->dim().x() + vol->dim().y() * vol->dim().y()
@@ -43,9 +78,9 @@ void Fitting::read_maps()
 
 	// both maps with the finest of the two samplings
 	if(vol_hi->units().x()<vol_lo->units().x())
-		vol_lo=FOPS::interpolate_map(vol_lo,vol_hi->units());
+		vol_lo=FOPS::interpolate_map(vol_lo,vol_hi->units(),true); // true: deletes the original map
 	else if(vol_hi->units().x()>vol_lo->units().x())
-		vol_hi=FOPS::interpolate_map(vol_hi,vol_lo->units());
+		vol_hi=FOPS::interpolate_map(vol_hi,vol_lo->units(),true);
 }
 
 
@@ -200,6 +235,8 @@ void Fitting::read_structure()
 	float *bfs;
 	vlPoint3f origin_hi;
 
+	delete vol_hi; // map of the previous structure (NULL for the first one)
+	vol_hi = NULL;
 	mol = new Macromolecule();
 	mol->readPDB( file_pdb_list[npdb] );
 	mol->deleteHYDS();
@@ -216,6 +253,7 @@ void Fitting::read_structure()
 		cond->add(" CB ");
 		conds->add(cond);
 		molbb = mol->select(conds);
+		delete conds; // also deletes cond
 		projected = molbb;
 	}
 	else
@@ -225,6 +263,7 @@ void Fitting::read_structure()
 	{
 		projected->getPtrAtomPropertyBFS(&bfs);
 		vol_hi = projected->fillVolumeBFS( vol_lo->units().x(), bfs);
+		free(bfs);
 	}
 	else
 		vol_hi = projected->fillVolumeNE( vol_lo->units().x() );
