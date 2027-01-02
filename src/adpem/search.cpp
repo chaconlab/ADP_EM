@@ -112,6 +112,7 @@ void Fitting::init_harmonics()
 }
 
 
+// malloc that stops the program with a message naming the table when memory runs out.
 static void *alloc_table(size_t bytes, const char *name)
 {
 	void *table = malloc( bytes );
@@ -223,6 +224,8 @@ void Fitting::project_high()
 }
 
 
+// Runs the translational scan chosen by Search_mode (FFT, radial, mask or full) and frees the index
+// tables of the projection.
 void Fitting::search()
 {
 	t_search_core.restart();
@@ -243,6 +246,8 @@ void Fitting::search()
 }
 
 
+// Samples the low-resolution map in spherical layers around (x,y,z), with or without the Laplacian
+// filter and the triangle table.
 void Fitting::sample_low(float x, float y, float z)
 {
 	if (triFile && Search_mode==2)
@@ -448,6 +453,7 @@ void Fitting::search_full()
 // Voxels with density: mean, variance, maximum and count, which starts at "count".
 struct Stats { double average, sigma, maxp, count; };
 
+// Maximum, mean and count of the positive voxels (count starts at the given value).
 static Stats positive_stats(const float *voxel, long n, double count)
 {
 	double aux, sum = 0;
@@ -469,6 +475,7 @@ static Stats positive_stats(const float *voxel, long n, double count)
 	return s;
 }
 
+// Number of voxels above limit.
 static double count_above(const float *voxel, long n, double limit)
 {
 	double count=0;
@@ -481,6 +488,8 @@ static double count_above(const float *voxel, long n, double limit)
 static float *voxels(vlVolume *vol) { return (float *) vol->getVoxelVoidPtr(vlPoint3ui(0,0,0)); }
 
 
+// FFT-guided search: only the translations where the FFT translational map is positive are scanned
+// rotationally.
 void Fitting::search_fft()
 {
 	vlPoint3f origin;

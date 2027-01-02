@@ -52,6 +52,8 @@ void Fitting::save_solutions()
 }
 
 
+// Opens the Chimera output: chimera.bin (binary, starting with the structure centre) or the text
+// command file.
 void Fitting::open_chimera()
 {
 	if(chimbin)
@@ -118,6 +120,8 @@ static void write_fitted(Macromolecule *mol, int i)
 }
 
 
+// Writes solution i of a multi-PDB search: reads its PDB, places it with the solution's rotation
+// and translation and saves it.
 void Fitting::save_multiple(int i)
 {
 	if (save_files)
@@ -142,6 +146,8 @@ void Fitting::save_multiple(int i)
 }
 
 
+// Writes solution i of a single-PDB search: Chimera record, fitted PDB and, with a reference, its
+// RMSD.
 void Fitting::save_structure(int i)
 {
 	Tcoor mov;
@@ -174,6 +180,7 @@ void Fitting::save_structure(int i)
 }
 
 
+// Prints solution i of a map-in-map search and writes the second map rotated and moved into place.
 void Fitting::save_map(int i)
 {
 	char out_string[196];

@@ -60,6 +60,8 @@ typedef adp_multifit fdata;
 
 
 
+// Unused nlopt objective (the correlation of several PDBs with the map); it reads i unset and
+// cannot work, see opt-ccopt in ISSUES.md.
 double CCOPT(unsigned n, const double *x, double */*grad*/, void *data) {
 
 	fdata *d = (fdata *) data;
@@ -730,6 +732,8 @@ static void emMapStatistics(fdata &d)
 	fprintf( stdout,"adpem_opt> EM map avg %E sig %E\n",d.average1,d.sqrt_sigma1*d.sqrt_sigma1);
 }
 
+// adpem_opt: reads the map and the fitted PDBs, then refines the rigid-body position of each PDB
+// with nlopt to maximise its correlation with the map and writes the refined PDBs.
 int main( int argc, char * argv[] )
 {
 	int i;

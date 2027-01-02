@@ -13,6 +13,7 @@
 
 #include "fitting.h"
 
+// adpem: parses the options and runs the fitting (Fitting::run).
 int main(int argc, char *argv[])
 {
 	Fitting fit; // starts the clock
@@ -23,6 +24,8 @@ int main(int argc, char *argv[])
 }
 
 
+// Whole ADP_EM run: harmonics and solution tables, maps, low-resolution preparation, then the
+// search for each PDB (or map) and the output of the solutions.
 void Fitting::run()
 {
 	is_multiPDB = number_pdbs>1;

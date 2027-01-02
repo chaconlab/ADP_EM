@@ -295,6 +295,8 @@ void Fitting::read_structure()
 }
 
 
+// Crops the second (high-resolution) map, pads it for the Laplacian and copies it into a cube so
+// that it can be rotated.
 void Fitting::prepare_second_map()
 {
 	vlPoint3f position;
@@ -329,6 +331,8 @@ void Fitting::prepare_second_map()
 }
 
 
+// Prints what is being fitted: the PDB (and its index in a multi-PDB run) or the second map with
+// its size and grid.
 void Fitting::report_high()
 {
 	fprintf( stdout, "%s>\n",prog);

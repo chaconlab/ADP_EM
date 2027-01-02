@@ -16,6 +16,8 @@ static adp_fit d;
 static struct { vlVolume *vol, *backup; float cx, cy, cz; } resampled;
 
 
+// Chooses the map the refinement works on (the resampled one after a fast search) and computes its
+// mean density for the correlation.
 void Fitting::refine_setup_map()
 {
 	double aux, sum=0.0, counts=0.0;
@@ -91,6 +93,8 @@ void Fitting::restore_low()
 }
 
 
+// Copies the structure (backbone only if requested), moves it to the map frame and fills the
+// coordinate and electron arrays that the refinement objective uses.
 void Fitting::refine_setup_structure()
 {
 	d.pdb = new Macromolecule(backbone ? molbb : mol);
