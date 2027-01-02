@@ -73,7 +73,7 @@ set(SRC ${CMAKE_SOURCE_DIR}/src)
 
 #   local checkout instead of the download:
 #   cmake -B build -DFETCHCONTENT_SOURCE_DIR_CHACONLIB=/path/to/chaconlib
-set(ADP_CHACONLIB_TAG "470b5337182ff5ea887b586fd7ef8a3565341810" CACHE STRING "chaconlib commit or tag to build against")
+set(ADP_CHACONLIB_TAG "26860ecd7ff81f46b706e1d4c6cc0e58b6ca7dad" CACHE STRING "chaconlib commit or tag to build against")
 include(FetchContent)
 FetchContent_Declare(chaconlib
   GIT_REPOSITORY https://github.com/chaconlab/chaconlib.git
